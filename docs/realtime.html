@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Realtime — Goravel Supabase Docs</title>
   <meta name="description" content="Phoenix Channels WebSocket Broadcast, Postgres Changes, Presence, and HTTP Broadcast." />
+  <link rel="icon" type="image/svg+xml" href="assets/goravel.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("gsb-theme");
-        if (saved === "light" || saved === "dark") {
+        if (saved === "dark" || saved === "light") {
           document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
 </head>
@@ -22,14 +32,14 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <a class="brand" href="index.html">
-          <span class="brand-badge">GS</span>
+          <img src="assets/goravel.svg" alt="Goravel" />
           <span class="brand-text">Goravel Supabase</span>
         </a>
         <span class="version-pill">Go SDK</span>
@@ -38,24 +48,17 @@
         <div class="search-wrap">
           <input id="nav-search" type="search" placeholder="Filter pages..." aria-label="Filter documentation pages" />
         </div>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
         <a class="repo-link" href="https://github.com/rusmanplatd/goravel-supabase" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
           <span>GitHub</span>
@@ -109,195 +112,192 @@
 </ul>
 <hr />
 <h2 id="1-websocket-broadcast-full-example">1. WebSocket Broadcast (Full Example)</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package main
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;context&quot;</span>
-<span class="w">    </span><span class="s">&quot;fmt&quot;</span>
-<span class="w">    </span><span class="s">&quot;log&quot;</span>
-<span class="w">    </span><span class="s">&quot;time&quot;</span>
+import (
+    &quot;context&quot;
+    &quot;fmt&quot;
+    &quot;log&quot;
+    &quot;time&quot;
 
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/client&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;</span>
-<span class="p">)</span>
+    &quot;github.com/rusmanplatd/goravel-supabase/client&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;
+)
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span>
-<span class="w">        </span><span class="s">&quot;https://xyzcompany.supabase.co&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;sb_publishable_...&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">client</span><span class="p">.</span><span class="nx">WithRealtimeHeartbeatInterval</span><span class="p">(</span><span class="mi">25</span><span class="o">*</span><span class="nx">time</span><span class="p">.</span><span class="nx">Second</span><span class="p">),</span>
-<span class="w">        </span><span class="nx">client</span><span class="p">.</span><span class="nx">WithRealtimeVsn</span><span class="p">(</span><span class="s">&quot;2.0.0&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+func main() {
+    sb, err := client.New(
+        &quot;https://xyzcompany.supabase.co&quot;,
+        &quot;sb_publishable_...&quot;,
+        client.WithRealtimeHeartbeatInterval(25*time.Second),
+        client.WithRealtimeVsn(&quot;2.0.0&quot;),
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer sb.Close()
 
-<span class="w">    </span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+    ctx := context.Background()
 
-<span class="w">    </span><span class="c1">// Monitor WebSocket heartbeats</span>
-<span class="w">    </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Realtime</span><span class="p">.</span><span class="nx">OnHeartbeat</span><span class="p">(</span><span class="kd">func</span><span class="p">(</span><span class="nx">status</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Heartbeat:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="p">)</span>
-<span class="w">    </span><span class="p">})</span>
+    // Monitor WebSocket heartbeats
+    sb.Realtime.OnHeartbeat(func(status string) {
+        fmt.Println(&quot;Heartbeat:&quot;, status)
+    })
 
-<span class="w">    </span><span class="nx">ch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Channel</span><span class="p">(</span><span class="s">&quot;room:lobby&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">ChannelConfig</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Broadcast</span><span class="p">:</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">BroadcastConfig</span><span class="p">{</span>
-<span class="w">            </span><span class="nx">Self</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">            </span><span class="nx">Ack</span><span class="p">:</span><span class="w">  </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nx">Private</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
+    ch := sb.Channel(&quot;room:lobby&quot;, realtime.ChannelConfig{
+        Broadcast: realtime.BroadcastConfig{
+            Self: true,
+            Ack:  true,
+        },
+        Private: false,
+    })
 
-<span class="w">    </span><span class="c1">// Register broadcast listener before calling Subscribe</span>
-<span class="w">    </span><span class="nx">ch</span><span class="p">.</span><span class="nx">OnBroadcast</span><span class="p">(</span><span class="s">&quot;cursor-move&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">payload</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Cursor update:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">)</span>
-<span class="w">    </span><span class="p">})</span>
+    // Register broadcast listener before calling Subscribe
+    ch.OnBroadcast(&quot;cursor-move&quot;, func(payload map[string]any) {
+        fmt.Println(&quot;Cursor update:&quot;, payload)
+    })
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Subscribe</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">status</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">SubscribeStatus</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">&quot;Channel %s status: %s (err=%v)\n&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Topic</span><span class="p">(),</span><span class="w"> </span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">});</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
+    if err := ch.Subscribe(ctx, func(status realtime.SubscribeStatus, err error) {
+        fmt.Printf(&quot;Channel %s status: %s (err=%v)\n&quot;, ch.Topic(), status, err)
+    }); err != nil {
+        log.Fatal(err)
+    }
 
-<span class="w">    </span><span class="c1">// Send broadcast message over WebSocket</span>
-<span class="w">    </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Send</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">SendPayload</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Type</span><span class="p">:</span><span class="w">    </span><span class="s">&quot;broadcast&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Event</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;cursor-move&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Payload</span><span class="p">:</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;user&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ada&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;x&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;y&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
+    // Send broadcast message over WebSocket
+    err = ch.Send(ctx, realtime.SendPayload{
+        Type:    &quot;broadcast&quot;,
+        Event:   &quot;cursor-move&quot;,
+        Payload: map[string]any{&quot;user&quot;: &quot;ada&quot;, &quot;x&quot;: 120, &quot;y&quot;: 240},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-<span class="w">    </span><span class="nx">time</span><span class="p">.</span><span class="nx">Sleep</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Second</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">_</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">RemoveChannel</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">ch</span><span class="p">)</span>
-<span class="p">}</span>
+    time.Sleep(2 * time.Second)
+    _ = sb.RemoveChannel(ctx, ch)
+}
 </code></pre></div>
-
 <hr />
 <h2 id="2-postgres-changes-onpostgreschanges-realtimepostgresfilterbuilder">2. Postgres Changes (<code>OnPostgresChanges</code> + <code>RealtimePostgresFilterBuilder</code>)</h2>
 <p>Subscribe to database <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, or <code>*</code> events:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package main
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;context&quot;</span>
-<span class="w">    </span><span class="s">&quot;fmt&quot;</span>
-<span class="w">    </span><span class="s">&quot;log&quot;</span>
-<span class="w">    </span><span class="s">&quot;os&quot;</span>
-<span class="w">    </span><span class="s">&quot;os/signal&quot;</span>
+import (
+    &quot;context&quot;
+    &quot;fmt&quot;
+    &quot;log&quot;
+    &quot;os&quot;
+    &quot;os/signal&quot;
 
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/client&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;</span>
-<span class="p">)</span>
+    &quot;github.com/rusmanplatd/goravel-supabase/client&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;
+)
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="s">&quot;https://xyzcompany.supabase.co&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sb_publishable_...&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+func main() {
+    sb, err := client.New(&quot;https://xyzcompany.supabase.co&quot;, &quot;sb_publishable_...&quot;)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer sb.Close()
 
-<span class="w">    </span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">stop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">signal</span><span class="p">.</span><span class="nx">NotifyContext</span><span class="p">(</span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">(),</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nx">Interrupt</span><span class="p">)</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">stop</span><span class="p">()</span>
+    ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+    defer stop()
 
-<span class="w">    </span><span class="nx">filter</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">NewPostgresFilterBuilder</span><span class="p">().</span>
-<span class="w">        </span><span class="nx">Eq</span><span class="p">(</span><span class="s">&quot;room_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">).</span>
-<span class="w">        </span><span class="nx">Build</span><span class="p">()</span>
+    filter := realtime.NewPostgresFilterBuilder().
+        Eq(&quot;room_id&quot;, 42).
+        Build()
 
-<span class="w">    </span><span class="nx">ch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Channel</span><span class="p">(</span><span class="s">&quot;db-messages&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">ch</span><span class="p">.</span><span class="nx">OnPostgresChanges</span><span class="p">(</span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PostgresChangesFilter</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Event</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;INSERT&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Schema</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Table</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;messages&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Filter</span><span class="p">:</span><span class="w"> </span><span class="nx">filter</span><span class="p">,</span>
-<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">payload</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;New message inserted:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">)</span>
-<span class="w">    </span><span class="p">})</span>
+    ch := sb.Channel(&quot;db-messages&quot;)
+    ch.OnPostgresChanges(realtime.PostgresChangesFilter{
+        Event:  &quot;INSERT&quot;,
+        Schema: &quot;public&quot;,
+        Table:  &quot;messages&quot;,
+        Filter: filter,
+    }, func(payload map[string]any) {
+        fmt.Println(&quot;New message inserted:&quot;, payload)
+    })
 
-<span class="w">    </span><span class="nx">ch</span><span class="p">.</span><span class="nx">OnPostgresChanges</span><span class="p">(</span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PostgresChangesFilter</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Event</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;UPDATE&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Schema</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;public&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Table</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;messages&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">payload</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Message updated:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">)</span>
-<span class="w">    </span><span class="p">})</span>
+    ch.OnPostgresChanges(realtime.PostgresChangesFilter{
+        Event:  &quot;UPDATE&quot;,
+        Schema: &quot;public&quot;,
+        Table:  &quot;messages&quot;,
+    }, func(payload map[string]any) {
+        fmt.Println(&quot;Message updated:&quot;, payload)
+    })
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Subscribe</span><span class="p">(</span><span class="nx">ctx</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
+    if err := ch.Subscribe(ctx); err != nil {
+        log.Fatal(err)
+    }
 
-<span class="w">    </span><span class="o">&lt;-</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Done</span><span class="p">()</span>
-<span class="w">    </span><span class="nx">_</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">RemoveAllChannels</span><span class="p">(</span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">())</span>
-<span class="p">}</span>
+    &lt;-ctx.Done()
+    _ = sb.RemoveAllChannels(context.Background())
+}
 </code></pre></div>
-
 <hr />
 <h2 id="3-presence-track-untrack-onpresence-presencestate">3. Presence (<code>Track</code>, <code>Untrack</code>, <code>OnPresence</code>, <code>PresenceState</code>)</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="nx">ch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Channel</span><span class="p">(</span><span class="s">&quot;room:presence&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">ChannelConfig</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Presence</span><span class="p">:</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PresenceConfig</span><span class="p">{</span><span class="nx">Key</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user-ada&quot;</span><span class="p">},</span>
-<span class="p">})</span>
+ch := sb.Channel(&quot;room:presence&quot;, realtime.ChannelConfig{
+    Presence: realtime.PresenceConfig{Key: &quot;user-ada&quot;},
+})
 
-<span class="nx">ch</span><span class="p">.</span><span class="nx">OnPresence</span><span class="p">(</span><span class="s">&quot;sync&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">ev</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PresenceDiffEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Synced presence state:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">PresenceState</span><span class="p">())</span>
-<span class="p">})</span>
+ch.OnPresence(&quot;sync&quot;, func(ev realtime.PresenceDiffEvent) {
+    fmt.Println(&quot;Synced presence state:&quot;, ch.PresenceState())
+})
 
-<span class="nx">ch</span><span class="p">.</span><span class="nx">OnPresence</span><span class="p">(</span><span class="s">&quot;join&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">ev</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PresenceDiffEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">&quot;Joined %s: %+v\n&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ev</span><span class="p">.</span><span class="nx">Key</span><span class="p">,</span><span class="w"> </span><span class="nx">ev</span><span class="p">.</span><span class="nx">NewPresences</span><span class="p">)</span>
-<span class="p">})</span>
+ch.OnPresence(&quot;join&quot;, func(ev realtime.PresenceDiffEvent) {
+    fmt.Printf(&quot;Joined %s: %+v\n&quot;, ev.Key, ev.NewPresences)
+})
 
-<span class="nx">ch</span><span class="p">.</span><span class="nx">OnPresence</span><span class="p">(</span><span class="s">&quot;leave&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">ev</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">PresenceDiffEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">&quot;Left %s: %+v\n&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ev</span><span class="p">.</span><span class="nx">Key</span><span class="p">,</span><span class="w"> </span><span class="nx">ev</span><span class="p">.</span><span class="nx">LeftPresences</span><span class="p">)</span>
-<span class="p">})</span>
+ch.OnPresence(&quot;leave&quot;, func(ev realtime.PresenceDiffEvent) {
+    fmt.Printf(&quot;Left %s: %+v\n&quot;, ev.Key, ev.LeftPresences)
+})
 
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Subscribe</span><span class="p">(</span><span class="nx">ctx</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
+if err := ch.Subscribe(ctx); err != nil {
+    log.Fatal(err)
+}
 
-<span class="c1">// Track local presence metadata</span>
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Track</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span>
-<span class="w">    </span><span class="s">&quot;username&quot;</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;ada&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s">&quot;online_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Now</span><span class="p">().</span><span class="nx">UTC</span><span class="p">().</span><span class="nx">Format</span><span class="p">(</span><span class="nx">time</span><span class="p">.</span><span class="nx">RFC3339</span><span class="p">),</span>
-<span class="p">});</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
+// Track local presence metadata
+if err := ch.Track(ctx, map[string]any{
+    &quot;username&quot;:  &quot;ada&quot;,
+    &quot;online_at&quot;: time.Now().UTC().Format(time.RFC3339),
+}); err != nil {
+    log.Fatal(err)
+}
 
-<span class="c1">// Later, untrack when leaving</span>
-<span class="nx">_</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">Untrack</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+// Later, untrack when leaving
+_ = ch.Untrack(ctx)
 </code></pre></div>
-
 <hr />
 <h2 id="4-stateless-http-broadcast-httpsend-in-goravel">4. Stateless HTTP Broadcast (<code>HTTPSend</code> in Goravel)</h2>
 <p>Send broadcast events from HTTP controllers or background jobs without maintaining a WebSocket connection:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">controllers</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package controllers
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;github.com/goravel/framework/contracts/http&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/facades&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;</span>
-<span class="p">)</span>
+import (
+    &quot;github.com/goravel/framework/contracts/http&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/facades&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/realtime&quot;
+)
 
-<span class="kd">type</span><span class="w"> </span><span class="nx">NotificationController</span><span class="w"> </span><span class="kd">struct</span><span class="p">{}</span>
+type NotificationController struct{}
 
-<span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="o">*</span><span class="nx">NotificationController</span><span class="p">)</span><span class="w"> </span><span class="nx">Broadcast</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Response</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">facades</span><span class="p">.</span><span class="nx">Supabase</span><span class="p">()</span>
-<span class="w">    </span><span class="nx">ch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Channel</span><span class="p">(</span><span class="s">&quot;room:announcements&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">ChannelConfig</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Private</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
+func (c *NotificationController) Broadcast(ctx http.Context) http.Response {
+    sb := facades.Supabase()
+    ch := sb.Channel(&quot;room:announcements&quot;, realtime.ChannelConfig{
+        Private: true,
+    })
 
-<span class="w">    </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ch</span><span class="p">.</span><span class="nx">HTTPSend</span><span class="p">(</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Context</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;system_alert&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span>
-<span class="w">        </span><span class="s">&quot;title&quot;</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;Maintenance Window&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Scheduled upgrade at 02:00 UTC&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="nx">realtime</span><span class="p">.</span><span class="nx">HTTPSendOptions</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Persist</span><span class="p">:</span><span class="w">    </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">PersistTTL</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span><span class="s">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">Error</span><span class="p">()})</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Success</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span><span class="s">&quot;broadcasted&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">})</span>
-<span class="p">}</span>
+    err := ch.HTTPSend(ctx.Context(), &quot;system_alert&quot;, map[string]any{
+        &quot;title&quot;:   &quot;Maintenance Window&quot;,
+        &quot;message&quot;: &quot;Scheduled upgrade at 02:00 UTC&quot;,
+    }, realtime.HTTPSendOptions{
+        Persist:    true,
+        PersistTTL: 3600,
+    })
+    if err != nil {
+        return ctx.Response().Json(500, http.Json{&quot;error&quot;: err.Error()})
+    }
+    return ctx.Response().Success().Json(http.Json{&quot;broadcasted&quot;: true})
+}
 </code></pre></div>
       </article>
       <nav class="pager" aria-label="Pagination">
@@ -305,13 +305,13 @@
 <a class="pager-card pager-next" href="functions.html"><span class="pager-label">Next</span><span class="pager-title">Edge Functions &rarr;</span></a>
 </nav>
       <footer class="site-footer">
-        <span>Built by <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
+        <span>MIT License &copy; 2026 <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
         <span class="footer-links">
           <a href="mailto:rusmanplatd@gmail.com">Email</a>
           <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">Web</a>
           <a href="https://instagram.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://linkedin.com/in/rusmanplatd" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">X / Twitter</a>
         </span>
       </footer>
     </main>
@@ -333,5 +333,6 @@
   </div>
 
   <script src="assets/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer onload="window.hljs && hljs.highlightAll()"></script>
 </body>
 </html>

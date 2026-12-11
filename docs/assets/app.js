@@ -3,7 +3,8 @@
   var themeBtn = document.getElementById("theme-toggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      var next = current === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try {
         localStorage.setItem("gsb-theme", next);
@@ -30,6 +31,13 @@
       toggleSidebar(false);
     });
   }
+  if (sidebar) {
+    sidebar.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        toggleSidebar(false);
+      });
+    });
+  }
 
   var searchInput = document.getElementById("nav-search");
   if (searchInput) {
@@ -42,23 +50,22 @@
     });
   }
 
-  document.querySelectorAll(".codehilite").forEach(function (block) {
-    var pre = block.querySelector("pre");
-    if (!pre) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "copy-btn";
-    btn.textContent = "Copy";
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      var pre = btn.parentElement && btn.parentElement.querySelector("pre");
+      var text = pre ? pre.textContent || "" : "";
       if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(pre.innerText).then(function () {
-        btn.textContent = "Copied";
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
         setTimeout(function () {
           btn.textContent = "Copy";
-        }, 1500);
+          btn.classList.remove("copied");
+        }, 1600);
+      }).catch(function () {
+        btn.textContent = "Error";
       });
     });
-    block.appendChild(btn);
   });
 
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));

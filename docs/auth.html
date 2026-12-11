@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Auth (GoTrue) — Goravel Supabase Docs</title>
   <meta name="description" content="Password, OTP, OAuth + PKCE, MFA, Passkeys, SSO, Web3, JWKS, and Admin API." />
+  <link rel="icon" type="image/svg+xml" href="assets/goravel.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("gsb-theme");
-        if (saved === "light" || saved === "dark") {
+        if (saved === "dark" || saved === "light") {
           document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
 </head>
@@ -22,14 +32,14 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <a class="brand" href="index.html">
-          <span class="brand-badge">GS</span>
+          <img src="assets/goravel.svg" alt="Goravel" />
           <span class="brand-text">Goravel Supabase</span>
         </a>
         <span class="version-pill">Go SDK</span>
@@ -38,24 +48,17 @@
         <div class="search-wrap">
           <input id="nav-search" type="search" placeholder="Filter pages..." aria-label="Filter documentation pages" />
         </div>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
         <a class="repo-link" href="https://github.com/rusmanplatd/goravel-supabase" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
           <span>GitHub</span>
@@ -109,415 +112,406 @@
 </ul>
 <hr />
 <h2 id="1-email-password-authentication">1. Email &amp; Password Authentication</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package main
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;context&quot;</span>
-<span class="w">    </span><span class="s">&quot;errors&quot;</span>
-<span class="w">    </span><span class="s">&quot;fmt&quot;</span>
-<span class="w">    </span><span class="s">&quot;log&quot;</span>
+import (
+    &quot;context&quot;
+    &quot;errors&quot;
+    &quot;fmt&quot;
+    &quot;log&quot;
 
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/auth&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/client&quot;</span>
-<span class="p">)</span>
+    &quot;github.com/rusmanplatd/goravel-supabase/auth&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/client&quot;
+)
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="s">&quot;https://xyzcompany.supabase.co&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sb_publishable_...&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+func main() {
+    sb, err := client.New(&quot;https://xyzcompany.supabase.co&quot;, &quot;sb_publishable_...&quot;)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer sb.Close()
 
-<span class="w">    </span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+    ctx := context.Background()
 
-<span class="w">    </span><span class="c1">// Sign up with user metadata and email redirect</span>
-<span class="w">    </span><span class="nx">signUpRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignUp</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignUpParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Email</span><span class="p">:</span><span class="w">           </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Password</span><span class="p">:</span><span class="w">        </span><span class="s">&quot;strong-password-123&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">EmailRedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/welcome&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Data</span><span class="p">:</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span>
-<span class="w">            </span><span class="s">&quot;full_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Ada Lovelace&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s">&quot;plan&quot;</span><span class="p">:</span><span class="w">      </span><span class="s">&quot;pro&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">apiErr</span><span class="w"> </span><span class="o">*</span><span class="nx">auth</span><span class="p">.</span><span class="nx">AuthApiError</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">errors</span><span class="p">.</span><span class="nx">As</span><span class="p">(</span><span class="nx">err</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">apiErr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatalf</span><span class="p">(</span><span class="s">&quot;SignUp failed (%d %s): %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">apiErr</span><span class="p">.</span><span class="nx">Status</span><span class="p">,</span><span class="w"> </span><span class="nx">apiErr</span><span class="p">.</span><span class="nx">Code</span><span class="p">,</span><span class="w"> </span><span class="nx">apiErr</span><span class="p">.</span><span class="nx">Message</span><span class="p">)</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Signed up user ID:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">signUpRes</span><span class="p">.</span><span class="nx">User</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
+    // Sign up with user metadata and email redirect
+    signUpRes, err := sb.Auth.SignUp(ctx, auth.SignUpParams{
+        Email:           &quot;ada@example.com&quot;,
+        Password:        &quot;strong-password-123&quot;,
+        EmailRedirectTo: &quot;https://app.example.com/welcome&quot;,
+        Data: map[string]any{
+            &quot;full_name&quot;: &quot;Ada Lovelace&quot;,
+            &quot;plan&quot;:      &quot;pro&quot;,
+        },
+    })
+    if err != nil {
+        var apiErr *auth.AuthApiError
+        if errors.As(err, &amp;apiErr) {
+            log.Fatalf(&quot;SignUp failed (%d %s): %s&quot;, apiErr.Status, apiErr.Code, apiErr.Message)
+        }
+        log.Fatal(err)
+    }
+    fmt.Println(&quot;Signed up user ID:&quot;, signUpRes.User.ID)
 
-<span class="w">    </span><span class="c1">// Sign in with password</span>
-<span class="w">    </span><span class="nx">signInRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithPassword</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithPasswordParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Email</span><span class="p">:</span><span class="w">    </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;strong-password-123&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Access token:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">signInRes</span><span class="p">.</span><span class="nx">Session</span><span class="p">.</span><span class="nx">AccessToken</span><span class="p">)</span>
-<span class="p">}</span>
+    // Sign in with password
+    signInRes, err := sb.Auth.SignInWithPassword(ctx, auth.SignInWithPasswordParams{
+        Email:    &quot;ada@example.com&quot;,
+        Password: &quot;strong-password-123&quot;,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(&quot;Access token:&quot;, signInRes.Session.AccessToken)
+}
 </code></pre></div>
-
 <hr />
 <h2 id="2-magic-link-otp-email-sms-verifyotp-and-resend">2. Magic Link, OTP (Email &amp; SMS), VerifyOtp, and Resend</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// 1. Send Email Magic Link / OTP</span>
-<span class="nx">createUser</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kc">true</span>
-<span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithOtp</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithOtpParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Email</span><span class="p">:</span><span class="w">            </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">EmailRedirectTo</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;https://app.example.com/auth/callback&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">ShouldCreateUser</span><span class="p">:</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">createUser</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Data</span><span class="p">:</span><span class="w">             </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;magic_link&quot;</span><span class="p">},</span>
-<span class="p">})</span>
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
+// 1. Send Email Magic Link / OTP
+createUser := true
+err := sb.Auth.SignInWithOtp(ctx, auth.SignInWithOtpParams{
+    Email:            &quot;ada@example.com&quot;,
+    EmailRedirectTo:  &quot;https://app.example.com/auth/callback&quot;,
+    ShouldCreateUser: &amp;createUser,
+    Data:             map[string]any{&quot;source&quot;: &quot;magic_link&quot;},
+})
+if err != nil {
+    log.Fatal(err)
+}
 
-<span class="c1">// 2. Send SMS OTP</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithOtp</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithOtpParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Phone</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;+15551234567&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Channel</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;sms&quot;</span><span class="p">,</span>
-<span class="p">})</span>
+// 2. Send SMS OTP
+err = sb.Auth.SignInWithOtp(ctx, auth.SignInWithOtpParams{
+    Phone:   &quot;+15551234567&quot;,
+    Channel: &quot;sms&quot;,
+})
 
-<span class="c1">// 3. Resend confirmation or OTP</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Resend</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">ResendParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Type</span><span class="p">:</span><span class="w">            </span><span class="s">&quot;signup&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Email</span><span class="p">:</span><span class="w">           </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">EmailRedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/auth/callback&quot;</span><span class="p">,</span>
-<span class="p">})</span>
+// 3. Resend confirmation or OTP
+err = sb.Auth.Resend(ctx, auth.ResendParams{
+    Type:            &quot;signup&quot;,
+    Email:           &quot;ada@example.com&quot;,
+    EmailRedirectTo: &quot;https://app.example.com/auth/callback&quot;,
+})
 
-<span class="c1">// 4. Verify OTP (or TokenHash from email link)</span>
-<span class="nx">res</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">VerifyOtp</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">VerifyOtpParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Email</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Token</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;123456&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Type</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;email&quot;</span><span class="p">,</span>
-<span class="p">})</span>
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Verified user:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">User</span><span class="p">.</span><span class="nx">Email</span><span class="p">)</span>
+// 4. Verify OTP (or TokenHash from email link)
+res, err := sb.Auth.VerifyOtp(ctx, auth.VerifyOtpParams{
+    Email: &quot;ada@example.com&quot;,
+    Token: &quot;123456&quot;,
+    Type:  &quot;email&quot;,
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(&quot;Verified user:&quot;, res.User.Email)
 </code></pre></div>
-
 <hr />
 <h2 id="3-oauth-pkce-flow-goravel-controller-example">3. OAuth &amp; PKCE Flow (Goravel Controller Example)</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">controllers</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package controllers
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;github.com/goravel/framework/contracts/http&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/auth&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/facades&quot;</span>
-<span class="p">)</span>
+import (
+    &quot;github.com/goravel/framework/contracts/http&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/auth&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/facades&quot;
+)
 
-<span class="kd">type</span><span class="w"> </span><span class="nx">OAuthController</span><span class="w"> </span><span class="kd">struct</span><span class="p">{}</span>
+type OAuthController struct{}
 
-<span class="c1">// Redirect initiates the OAuth PKCE flow and redirects the browser to the provider.</span>
-<span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="o">*</span><span class="nx">OAuthController</span><span class="p">)</span><span class="w"> </span><span class="nx">Redirect</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Response</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">facades</span><span class="p">.</span><span class="nx">Supabase</span><span class="p">()</span>
+// Redirect initiates the OAuth PKCE flow and redirects the browser to the provider.
+func (c *OAuthController) Redirect(ctx http.Context) http.Response {
+    sb := facades.Supabase()
 
-<span class="w">    </span><span class="nx">oauthRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">().</span><span class="nx">SignInWithOAuth</span><span class="p">(</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Context</span><span class="p">(),</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithOAuthParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Provider</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;github&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">RedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/auth/callback&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Scopes</span><span class="p">:</span><span class="w">     </span><span class="s">&quot;read:user user:email&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">QueryParams</span><span class="p">:</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">string</span><span class="p">{</span>
-<span class="w">            </span><span class="s">&quot;allow_signup&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;true&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span><span class="s">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">Error</span><span class="p">()})</span>
-<span class="w">    </span><span class="p">}</span>
+    oauthRes, err := sb.Auth().SignInWithOAuth(ctx.Context(), auth.SignInWithOAuthParams{
+        Provider:   &quot;github&quot;,
+        RedirectTo: &quot;https://app.example.com/auth/callback&quot;,
+        Scopes:     &quot;read:user user:email&quot;,
+        QueryParams: map[string]string{
+            &quot;allow_signup&quot;: &quot;true&quot;,
+        },
+    })
+    if err != nil {
+        return ctx.Response().Json(500, http.Json{&quot;error&quot;: err.Error()})
+    }
 
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Redirect</span><span class="p">(</span><span class="mi">302</span><span class="p">,</span><span class="w"> </span><span class="nx">oauthRes</span><span class="p">.</span><span class="nx">URL</span><span class="p">)</span>
-<span class="p">}</span>
+    return ctx.Response().Redirect(302, oauthRes.URL)
+}
 
-<span class="c1">// Callback exchanges the authorization code (or full callback URL) for a Session.</span>
-<span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="o">*</span><span class="nx">OAuthController</span><span class="p">)</span><span class="w"> </span><span class="nx">Callback</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Response</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">facades</span><span class="p">.</span><span class="nx">Supabase</span><span class="p">()</span>
-<span class="w">    </span><span class="nx">code</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Request</span><span class="p">().</span><span class="nx">Query</span><span class="p">(</span><span class="s">&quot;code&quot;</span><span class="p">)</span>
+// Callback exchanges the authorization code (or full callback URL) for a Session.
+func (c *OAuthController) Callback(ctx http.Context) http.Response {
+    sb := facades.Supabase()
+    code := ctx.Request().Query(&quot;code&quot;)
 
-<span class="w">    </span><span class="nx">authRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">().</span><span class="nx">ExchangeCodeForSession</span><span class="p">(</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Context</span><span class="p">(),</span><span class="w"> </span><span class="nx">code</span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span><span class="s">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">Error</span><span class="p">()})</span>
-<span class="w">    </span><span class="p">}</span>
+    authRes, err := sb.Auth().ExchangeCodeForSession(ctx.Context(), code)
+    if err != nil {
+        return ctx.Response().Json(400, http.Json{&quot;error&quot;: err.Error()})
+    }
 
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Success</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span>
-<span class="w">        </span><span class="s">&quot;user&quot;</span><span class="p">:</span><span class="w">         </span><span class="nx">authRes</span><span class="p">.</span><span class="nx">User</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;access_token&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">authRes</span><span class="p">.</span><span class="nx">Session</span><span class="p">.</span><span class="nx">AccessToken</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="p">}</span>
+    return ctx.Response().Success().Json(http.Json{
+        &quot;user&quot;:         authRes.User,
+        &quot;access_token&quot;: authRes.Session.AccessToken,
+    })
+}
 </code></pre></div>
-
 <p>You can also parse a raw callback URL directly using <code>auth.ParseCallbackURL(rawURL)</code> or <code>sb.Auth.GetSessionFromURL(ctx, rawURL)</code>.</p>
 <hr />
 <h2 id="4-anonymous-oidc-id-token-enterprise-sso-and-web3">4. Anonymous, OIDC ID Token, Enterprise SSO, and Web3</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// Anonymous sign-in</span>
-<span class="nx">anonRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInAnonymously</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInAnonymouslyParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Data</span><span class="p">:</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;guest&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
-<span class="p">})</span>
+// Anonymous sign-in
+anonRes, err := sb.Auth.SignInAnonymously(ctx, auth.SignInAnonymouslyParams{
+    Data: map[string]any{&quot;guest&quot;: true},
+})
 
-<span class="c1">// External OIDC ID token (Google, Apple, etc.)</span>
-<span class="nx">idTokenRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithIdToken</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithIdTokenParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;google&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Token</span><span class="p">:</span><span class="w">    </span><span class="nx">googleIDToken</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Nonce</span><span class="p">:</span><span class="w">    </span><span class="nx">rawNonce</span><span class="p">,</span>
-<span class="p">})</span>
+// External OIDC ID token (Google, Apple, etc.)
+idTokenRes, err := sb.Auth.SignInWithIdToken(ctx, auth.SignInWithIdTokenParams{
+    Provider: &quot;google&quot;,
+    Token:    googleIDToken,
+    Nonce:    rawNonce,
+})
 
-<span class="c1">// Enterprise SAML/SSO by domain or provider ID</span>
-<span class="nx">ssoRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithSSO</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithSSOParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Domain</span><span class="p">:</span><span class="w">     </span><span class="s">&quot;acme.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">RedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/sso/callback&quot;</span><span class="p">,</span>
-<span class="p">})</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Redirect user to SSO URL:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ssoRes</span><span class="p">.</span><span class="nx">URL</span><span class="p">)</span>
+// Enterprise SAML/SSO by domain or provider ID
+ssoRes, err := sb.Auth.SignInWithSSO(ctx, auth.SignInWithSSOParams{
+    Domain:     &quot;acme.com&quot;,
+    RedirectTo: &quot;https://app.example.com/sso/callback&quot;,
+})
+fmt.Println(&quot;Redirect user to SSO URL:&quot;, ssoRes.URL)
 
-<span class="c1">// Web3 (Ethereum SIWE or Solana)</span>
-<span class="nx">web3Res</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignInWithWeb3</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithWeb3Params</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Chain</span><span class="p">:</span><span class="w">     </span><span class="s">&quot;ethereum&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Message</span><span class="p">:</span><span class="w">   </span><span class="nx">siweMessage</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Signature</span><span class="p">:</span><span class="w"> </span><span class="nx">hexSignature</span><span class="p">,</span>
-<span class="p">})</span>
+// Web3 (Ethereum SIWE or Solana)
+web3Res, err := sb.Auth.SignInWithWeb3(ctx, auth.SignInWithWeb3Params{
+    Chain:     &quot;ethereum&quot;,
+    Message:   siweMessage,
+    Signature: hexSignature,
+})
 </code></pre></div>
-
 <hr />
 <h2 id="5-identity-linking-unlinking">5. Identity Linking &amp; Unlinking</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// List linked identities for the current user</span>
-<span class="nx">identities</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">GetUserIdentities</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
+// List linked identities for the current user
+identities, err := sb.Auth.GetUserIdentities(ctx)
+if err != nil {
+    log.Fatal(err)
+}
 
-<span class="c1">// Link a new OAuth identity (redirects user to oauthRes.URL)</span>
-<span class="nx">oauthRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">LinkIdentity</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithOAuthParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Provider</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;google&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">RedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/settings/linked&quot;</span><span class="p">,</span>
-<span class="p">})</span>
+// Link a new OAuth identity (redirects user to oauthRes.URL)
+oauthRes, err := sb.Auth.LinkIdentity(ctx, auth.SignInWithOAuthParams{
+    Provider:   &quot;google&quot;,
+    RedirectTo: &quot;https://app.example.com/settings/linked&quot;,
+})
 
-<span class="c1">// Or link directly using an OIDC ID token</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">LinkIdentityWithIdToken</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">SignInWithIdTokenParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;apple&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Token</span><span class="p">:</span><span class="w">    </span><span class="nx">appleIDToken</span><span class="p">,</span>
-<span class="p">})</span>
+// Or link directly using an OIDC ID token
+_, err = sb.Auth.LinkIdentityWithIdToken(ctx, auth.SignInWithIdTokenParams{
+    Provider: &quot;apple&quot;,
+    Token:    appleIDToken,
+})
 
-<span class="c1">// Unlink an existing identity</span>
-<span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">identities</span><span class="p">)</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">UnlinkIdentity</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">identities</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-<span class="p">}</span>
+// Unlink an existing identity
+if len(identities) &gt; 1 {
+    err = sb.Auth.UnlinkIdentity(ctx, identities[1])
+}
 </code></pre></div>
-
 <hr />
 <h2 id="6-session-user-password-recovery-jwks-claims-auth-listener">6. Session, User, Password Recovery, JWKS Claims &amp; Auth Listener</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// Listen to auth state changes</span>
-<span class="nx">sub</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">OnAuthStateChange</span><span class="p">(</span><span class="kd">func</span><span class="p">(</span><span class="nx">event</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">AuthChangeEvent</span><span class="p">,</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">*</span><span class="nx">auth</span><span class="p">.</span><span class="nx">Session</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventInitialSession</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Initial session loaded&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventSignedIn</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;User signed in:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">session</span><span class="p">.</span><span class="nx">User</span><span class="p">.</span><span class="nx">Email</span><span class="p">)</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventTokenRefreshed</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Token refreshed&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventUserUpdated</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;User updated&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventPasswordRecovery</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Password recovery flow active&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">EventSignedOut</span><span class="p">:</span>
-<span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;User signed out&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">})</span>
-<span class="k">defer</span><span class="w"> </span><span class="nx">sub</span><span class="p">.</span><span class="nx">Unsubscribe</span><span class="p">()</span>
+// Listen to auth state changes
+sub := sb.Auth.OnAuthStateChange(func(event auth.AuthChangeEvent, session *auth.Session) {
+    switch event {
+    case auth.EventInitialSession:
+        fmt.Println(&quot;Initial session loaded&quot;)
+    case auth.EventSignedIn:
+        fmt.Println(&quot;User signed in:&quot;, session.User.Email)
+    case auth.EventTokenRefreshed:
+        fmt.Println(&quot;Token refreshed&quot;)
+    case auth.EventUserUpdated:
+        fmt.Println(&quot;User updated&quot;)
+    case auth.EventPasswordRecovery:
+        fmt.Println(&quot;Password recovery flow active&quot;)
+    case auth.EventSignedOut:
+        fmt.Println(&quot;User signed out&quot;)
+    }
+})
+defer sub.Unsubscribe()
 
-<span class="c1">// Get current session (auto-refreshes if near expiry)</span>
-<span class="nx">session</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">GetSession</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+// Get current session (auto-refreshes if near expiry)
+session, err := sb.Auth.GetSession(ctx)
 
-<span class="c1">// Manually set or refresh a session</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SetSession</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">accessToken</span><span class="p">,</span><span class="w"> </span><span class="nx">refreshToken</span><span class="p">)</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">RefreshSession</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+// Manually set or refresh a session
+_, err = sb.Auth.SetSession(ctx, accessToken, refreshToken)
+_, err = sb.Auth.RefreshSession(ctx)
 
-<span class="c1">// Fetch user from GoTrue</span>
-<span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">GetUser</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">accessToken</span><span class="p">)</span>
+// Fetch user from GoTrue
+user, err := sb.Auth.GetUser(ctx, accessToken)
 
-<span class="c1">// Verify &amp; extract JWT claims locally via JWKS (or GetClaimsWithOptions)</span>
-<span class="nx">claims</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">GetClaims</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">accessToken</span><span class="p">)</span>
-<span class="nx">claimsCustom</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">GetClaimsWithOptions</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">GetClaimsOptions</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">JWT</span><span class="p">:</span><span class="w">          </span><span class="nx">accessToken</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">AllowExpired</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="p">})</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Claims subject:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">claims</span><span class="p">.</span><span class="nx">Claims</span><span class="p">[</span><span class="s">&quot;sub&quot;</span><span class="p">],</span><span class="w"> </span><span class="nx">claimsCustom</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+// Verify &amp; extract JWT claims locally via JWKS (or GetClaimsWithOptions)
+claims, err := sb.Auth.GetClaims(ctx, accessToken)
+claimsCustom, err := sb.Auth.GetClaimsWithOptions(ctx, auth.GetClaimsOptions{
+    JWT:          accessToken,
+    AllowExpired: false,
+})
+fmt.Println(&quot;Claims subject:&quot;, claims.Claims[&quot;sub&quot;], claimsCustom != nil)
 
-<span class="c1">// Request password reset email &amp; reauthenticate before sensitive updates</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">ResetPasswordForEmail</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">ResetPasswordOptions</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">RedirectTo</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://app.example.com/reset-password&quot;</span><span class="p">,</span>
-<span class="p">})</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Reauthenticate</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+// Request password reset email &amp; reauthenticate before sensitive updates
+err = sb.Auth.ResetPasswordForEmail(ctx, &quot;ada@example.com&quot;, auth.ResetPasswordOptions{
+    RedirectTo: &quot;https://app.example.com/reset-password&quot;,
+})
+err = sb.Auth.Reauthenticate(ctx)
 
-<span class="c1">// Update user email, password, or metadata</span>
-<span class="nx">updatedUser</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">UpdateUser</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">UpdateUserParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">Password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;new-strong-password-456&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Data</span><span class="p">:</span><span class="w">     </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;theme&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;dark&quot;</span><span class="p">},</span>
-<span class="p">})</span>
+// Update user email, password, or metadata
+updatedUser, err := sb.Auth.UpdateUser(ctx, auth.UpdateUserParams{
+    Password: &quot;new-strong-password-456&quot;,
+    Data:     map[string]any{&quot;theme&quot;: &quot;dark&quot;},
+})
 
-<span class="c1">// Sign out (ScopeLocal, ScopeGlobal, or ScopeOthers)</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">SignOut</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">ScopeLocal</span><span class="p">)</span>
+// Sign out (ScopeLocal, ScopeGlobal, or ScopeOthers)
+err = sb.Auth.SignOut(ctx, auth.ScopeLocal)
 </code></pre></div>
-
 <hr />
 <h2 id="7-multi-factor-authentication-mfa-recovery-codes-webauthn">7. Multi-Factor Authentication (MFA, Recovery Codes &amp; WebAuthn)</h2>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// 1. Enroll a TOTP factor</span>
-<span class="nx">enroll</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">Enroll</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">MFAEnrollParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">FactorType</span><span class="p">:</span><span class="w">   </span><span class="s">&quot;totp&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">FriendlyName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Authenticator App&quot;</span><span class="p">,</span>
-<span class="p">})</span>
-<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Scan QR:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">enroll</span><span class="p">.</span><span class="nx">TOTP</span><span class="p">.</span><span class="nx">QRCode</span><span class="p">)</span>
+// 1. Enroll a TOTP factor
+enroll, err := sb.Auth.MFA.Enroll(ctx, auth.MFAEnrollParams{
+    FactorType:   &quot;totp&quot;,
+    FriendlyName: &quot;Authenticator App&quot;,
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(&quot;Scan QR:&quot;, enroll.TOTP.QRCode)
 
-<span class="c1">// 2. Challenge &amp; verify in one call (or call Challenge + Verify separately)</span>
-<span class="nx">session</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">ChallengeAndVerify</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">MFAChallengeAndVerifyParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">FactorID</span><span class="p">:</span><span class="w"> </span><span class="nx">enroll</span><span class="p">.</span><span class="nx">ID</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Code</span><span class="p">:</span><span class="w">     </span><span class="s">&quot;123456&quot;</span><span class="p">,</span>
-<span class="p">})</span>
+// 2. Challenge &amp; verify in one call (or call Challenge + Verify separately)
+session, err := sb.Auth.MFA.ChallengeAndVerify(ctx, auth.MFAChallengeAndVerifyParams{
+    FactorID: enroll.ID,
+    Code:     &quot;123456&quot;,
+})
 
-<span class="c1">// 3. List enrolled factors &amp; check Authenticator Assurance Level (aal1/aal2)</span>
-<span class="nx">factors</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">ListFactors</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="nx">aal</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">GetAuthenticatorAssuranceLevel</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">&quot;Current AAL: %s, Next AAL: %s, TOTP count: %d\n&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">aal</span><span class="p">.</span><span class="nx">CurrentLevel</span><span class="p">,</span><span class="w"> </span><span class="nx">aal</span><span class="p">.</span><span class="nx">NextLevel</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">factors</span><span class="p">.</span><span class="nx">TOTP</span><span class="p">))</span>
+// 3. List enrolled factors &amp; check Authenticator Assurance Level (aal1/aal2)
+factors, err := sb.Auth.MFA.ListFactors(ctx)
+aal, err := sb.Auth.MFA.GetAuthenticatorAssuranceLevel(ctx)
+fmt.Printf(&quot;Current AAL: %s, Next AAL: %s, TOTP count: %d\n&quot;,
+    aal.CurrentLevel, aal.NextLevel, len(factors.TOTP))
 
-<span class="c1">// 4. Generate &amp; verify MFA recovery codes</span>
-<span class="nx">codes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">RecoveryCodes</span><span class="p">.</span><span class="nx">Generate</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Backup Codes&quot;</span><span class="p">)</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Save these codes:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">codes</span><span class="p">.</span><span class="nx">RecoveryCodes</span><span class="p">)</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">RecoveryCodes</span><span class="p">.</span><span class="nx">Verify</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">codes</span><span class="p">.</span><span class="nx">RecoveryCodes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+// 4. Generate &amp; verify MFA recovery codes
+codes, err := sb.Auth.MFA.RecoveryCodes.Generate(ctx, &quot;Backup Codes&quot;)
+fmt.Println(&quot;Save these codes:&quot;, codes.RecoveryCodes)
+_, err = sb.Auth.MFA.RecoveryCodes.Verify(ctx, codes.RecoveryCodes[0])
 
-<span class="c1">// 5. Unenroll a factor</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">Unenroll</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">enroll</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
+// 5. Unenroll a factor
+_, err = sb.Auth.MFA.Unenroll(ctx, enroll.ID)
 </code></pre></div>
-
 <hr />
 <h2 id="8-passkeys-oauth-server-consent">8. Passkeys &amp; OAuth Server Consent</h2>
 <h3 id="passkeys-two-step-server-flow">Passkeys (Two-Step Server Flow)</h3>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="c1">// Registration flow</span>
-<span class="nx">regOpts</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">RegistrationOptions</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="c1">// Send regOpts to browser navigator.credentials.create(...), then verify:</span>
-<span class="nx">passkey</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">RegistrationVerify</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">PasskeyRegistrationVerifyParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">ChallengeID</span><span class="p">:</span><span class="w"> </span><span class="nx">regOpts</span><span class="p">.</span><span class="nx">ChallengeID</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">FriendlyName</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;MacBook Touch ID&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Credential</span><span class="p">:</span><span class="w">  </span><span class="nx">clientAttestationPayload</span><span class="p">,</span>
-<span class="p">})</span>
+// Registration flow
+regOpts, err := sb.Auth.Passkey.RegistrationOptions(ctx)
+// Send regOpts to browser navigator.credentials.create(...), then verify:
+passkey, err := sb.Auth.Passkey.RegistrationVerify(ctx, auth.PasskeyRegistrationVerifyParams{
+    ChallengeID: regOpts.ChallengeID,
+    FriendlyName: &quot;MacBook Touch ID&quot;,
+    Credential:  clientAttestationPayload,
+})
 
-<span class="c1">// List, rename, and delete passkeys</span>
-<span class="nx">list</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">List</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">Update</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">passkey</span><span class="p">.</span><span class="nx">ID</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Work MacBook&quot;</span><span class="p">)</span>
-<span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">Delete</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">passkey</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
+// List, rename, and delete passkeys
+list, err := sb.Auth.Passkey.List(ctx)
+_, err = sb.Auth.Passkey.Update(ctx, passkey.ID, &quot;Work MacBook&quot;)
+err = sb.Auth.Passkey.Delete(ctx, passkey.ID)
 
-<span class="c1">// Authentication flow</span>
-<span class="nx">authOpts</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">AuthenticationOptions</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="nx">authRes</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">AuthenticationVerify</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">PasskeyAuthenticationVerifyParams</span><span class="p">{</span>
-<span class="w">    </span><span class="nx">ChallengeID</span><span class="p">:</span><span class="w"> </span><span class="nx">authOpts</span><span class="p">.</span><span class="nx">ChallengeID</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">Credential</span><span class="p">:</span><span class="w">  </span><span class="nx">clientAssertionPayload</span><span class="p">,</span>
-<span class="p">})</span>
+// Authentication flow
+authOpts, err := sb.Auth.Passkey.AuthenticationOptions(ctx)
+authRes, err := sb.Auth.Passkey.AuthenticationVerify(ctx, auth.PasskeyAuthenticationVerifyParams{
+    ChallengeID: authOpts.ChallengeID,
+    Credential:  clientAssertionPayload,
+})
 </code></pre></div>
-
 <h3 id="oauth-server-consent-grants">OAuth Server Consent &amp; Grants</h3>
-<div class="codehilite"><pre><span></span><code><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">ctx := context.Background()
 
-<span class="nx">details</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">OAuth</span><span class="p">.</span><span class="nx">GetAuthorizationDetails</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">authorizationID</span><span class="p">)</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Client requesting access:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">details</span><span class="p">.</span><span class="nx">Client</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span>
+details, err := sb.Auth.OAuth.GetAuthorizationDetails(ctx, authorizationID)
+fmt.Println(&quot;Client requesting access:&quot;, details.Client.Name)
 
-<span class="nx">consent</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">OAuth</span><span class="p">.</span><span class="nx">ApproveAuthorization</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">authorizationID</span><span class="p">)</span>
-<span class="c1">// Or deny: consent, err = sb.Auth.OAuth.DenyAuthorization(ctx, authorizationID)</span>
-<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Redirect to:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">consent</span><span class="p">.</span><span class="nx">RedirectTo</span><span class="p">)</span>
+consent, err := sb.Auth.OAuth.ApproveAuthorization(ctx, authorizationID)
+// Or deny: consent, err = sb.Auth.OAuth.DenyAuthorization(ctx, authorizationID)
+fmt.Println(&quot;Redirect to:&quot;, consent.RedirectTo)
 
-<span class="c1">// Manage user&#39;s granted OAuth apps</span>
-<span class="nx">grants</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">OAuth</span><span class="p">.</span><span class="nx">ListGrants</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">grants</span><span class="p">)</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">OAuth</span><span class="p">.</span><span class="nx">RevokeGrant</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">grants</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">Client</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
-<span class="p">}</span>
+// Manage user's granted OAuth apps
+grants, err := sb.Auth.OAuth.ListGrants(ctx)
+if len(grants) &gt; 0 {
+    err = sb.Auth.OAuth.RevokeGrant(ctx, grants[0].Client.ID)
+}
 </code></pre></div>
-
 <hr />
 <h2 id="9-admin-api-service-role">9. Admin API (Service Role)</h2>
 <p>Initialize a client with your <code>service_role</code> / secret key:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package main
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;context&quot;</span>
-<span class="w">    </span><span class="s">&quot;fmt&quot;</span>
-<span class="w">    </span><span class="s">&quot;log&quot;</span>
+import (
+    &quot;context&quot;
+    &quot;fmt&quot;
+    &quot;log&quot;
 
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/auth&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/client&quot;</span>
-<span class="p">)</span>
+    &quot;github.com/rusmanplatd/goravel-supabase/auth&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/client&quot;
+)
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">adminSB</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span>
-<span class="w">        </span><span class="s">&quot;https://xyzcompany.supabase.co&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;sb_secret_...&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">client</span><span class="p">.</span><span class="nx">WithPersistSession</span><span class="p">(</span><span class="kc">false</span><span class="p">),</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+func main() {
+    adminSB, err := client.New(
+        &quot;https://xyzcompany.supabase.co&quot;,
+        &quot;sb_secret_...&quot;,
+        client.WithPersistSession(false),
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer adminSB.Close()
 
-<span class="w">    </span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+    ctx := context.Background()
 
-<span class="w">    </span><span class="c1">// Create user</span>
-<span class="w">    </span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">CreateUser</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">AdminCreateUserParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Email</span><span class="p">:</span><span class="w">        </span><span class="s">&quot;grace@example.com&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Password</span><span class="p">:</span><span class="w">     </span><span class="s">&quot;temp-password-123&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">EmailConfirm</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">UserMetadata</span><span class="p">:</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Grace Hopper&quot;</span><span class="p">},</span>
-<span class="w">        </span><span class="nx">AppMetadata</span><span class="p">:</span><span class="w">  </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;admin&quot;</span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
+    // Create user
+    user, err := adminSB.Auth.Admin.CreateUser(ctx, auth.AdminCreateUserParams{
+        Email:        &quot;grace@example.com&quot;,
+        Password:     &quot;temp-password-123&quot;,
+        EmailConfirm: true,
+        UserMetadata: map[string]any{&quot;name&quot;: &quot;Grace Hopper&quot;},
+        AppMetadata:  map[string]any{&quot;role&quot;: &quot;admin&quot;},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-<span class="w">    </span><span class="c1">// Update user by ID</span>
-<span class="w">    </span><span class="nx">confirmed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kc">true</span>
-<span class="w">    </span><span class="nx">user</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">UpdateUserById</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">ID</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">AdminUpdateUserParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">EmailConfirm</span><span class="p">:</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">confirmed</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">AppMetadata</span><span class="p">:</span><span class="w">  </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;superadmin&quot;</span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
+    // Update user by ID
+    confirmed := true
+    user, err = adminSB.Auth.Admin.UpdateUserById(ctx, user.ID, auth.AdminUpdateUserParams{
+        EmailConfirm: &amp;confirmed,
+        AppMetadata:  map[string]any{&quot;role&quot;: &quot;superadmin&quot;},
+    })
 
-<span class="w">    </span><span class="c1">// List users with pagination</span>
-<span class="w">    </span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">perPage</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span>
-<span class="w">    </span><span class="nx">usersPage</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">ListUsers</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">AdminListUsersParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Page</span><span class="p">:</span><span class="w">    </span><span class="o">&amp;</span><span class="nx">page</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">PerPage</span><span class="p">:</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">perPage</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Total users:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">usersPage</span><span class="p">.</span><span class="nx">Total</span><span class="p">)</span>
+    // List users with pagination
+    page, perPage := 1, 25
+    usersPage, err := adminSB.Auth.Admin.ListUsers(ctx, auth.AdminListUsersParams{
+        Page:    &amp;page,
+        PerPage: &amp;perPage,
+    })
+    fmt.Println(&quot;Total users:&quot;, usersPage.Total)
 
-<span class="w">    </span><span class="c1">// Invite user by email &amp; generate auth links</span>
-<span class="w">    </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">InviteUserByEmail</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;newbie@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;team&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;core&quot;</span><span class="p">})</span>
-<span class="w">    </span><span class="nx">link</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">GenerateLink</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">GenerateLinkParams</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Type</span><span class="p">:</span><span class="w">  </span><span class="s">&quot;magiclink&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Email</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;grace@example.com&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="s">&quot;Action link:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">.</span><span class="nx">Properties</span><span class="p">.</span><span class="nx">ActionLink</span><span class="p">)</span>
+    // Invite user by email &amp; generate auth links
+    _, err = adminSB.Auth.Admin.InviteUserByEmail(ctx, &quot;newbie@example.com&quot;, map[string]any{&quot;team&quot;: &quot;core&quot;})
+    link, err := adminSB.Auth.Admin.GenerateLink(ctx, auth.GenerateLinkParams{
+        Type:  &quot;magiclink&quot;,
+        Email: &quot;grace@example.com&quot;,
+    })
+    fmt.Println(&quot;Action link:&quot;, link.Properties.ActionLink)
 
-<span class="w">    </span><span class="c1">// Admin MFA, Passkey, OAuth Clients, and Custom Providers</span>
-<span class="w">    </span><span class="nx">factors</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">MFA</span><span class="p">.</span><span class="nx">ListFactors</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">passkeys</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">Passkey</span><span class="p">.</span><span class="nx">ListPasskeys</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">oauthClients</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">OAuth</span><span class="p">.</span><span class="nx">ListClients</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">providers</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">CustomProviders</span><span class="p">.</span><span class="nx">ListProviders</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">factors</span><span class="p">,</span><span class="w"> </span><span class="nx">passkeys</span><span class="p">,</span><span class="w"> </span><span class="nx">oauthClients</span><span class="p">,</span><span class="w"> </span><span class="nx">providers</span>
+    // Admin MFA, Passkey, OAuth Clients, and Custom Providers
+    factors, err := adminSB.Auth.Admin.MFA.ListFactors(ctx, user.ID)
+    passkeys, err := adminSB.Auth.Admin.Passkey.ListPasskeys(ctx, user.ID)
+    oauthClients, err := adminSB.Auth.Admin.OAuth.ListClients(ctx)
+    providers, err := adminSB.Auth.Admin.CustomProviders.ListProviders(ctx)
+    _, _, _, _ = factors, passkeys, oauthClients, providers
 
-<span class="w">    </span><span class="c1">// Delete user</span>
-<span class="w">    </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">adminSB</span><span class="p">.</span><span class="nx">Auth</span><span class="p">.</span><span class="nx">Admin</span><span class="p">.</span><span class="nx">DeleteUser</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">ID</span><span class="p">)</span>
-<span class="p">}</span>
+    // Delete user
+    _, err = adminSB.Auth.Admin.DeleteUser(ctx, user.ID)
+}
 </code></pre></div>
       </article>
       <nav class="pager" aria-label="Pagination">
@@ -525,13 +519,13 @@
 <a class="pager-card pager-next" href="postgrest.html"><span class="pager-label">Next</span><span class="pager-title">PostgREST &rarr;</span></a>
 </nav>
       <footer class="site-footer">
-        <span>Built by <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
+        <span>MIT License &copy; 2026 <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
         <span class="footer-links">
           <a href="mailto:rusmanplatd@gmail.com">Email</a>
           <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">Web</a>
           <a href="https://instagram.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://linkedin.com/in/rusmanplatd" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">X / Twitter</a>
         </span>
       </footer>
     </main>
@@ -562,5 +556,6 @@
   </div>
 
   <script src="assets/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer onload="window.hljs && hljs.highlightAll()"></script>
 </body>
 </html>

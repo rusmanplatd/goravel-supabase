@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview — Goravel Supabase Docs</title>
   <meta name="description" content="1:1 supabase-js compliant Supabase SDK for Go and Goravel." />
+  <link rel="icon" type="image/svg+xml" href="assets/goravel.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("gsb-theme");
-        if (saved === "light" || saved === "dark") {
+        if (saved === "dark" || saved === "light") {
           document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
 </head>
@@ -22,14 +32,14 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <a class="brand" href="index.html">
-          <span class="brand-badge">GS</span>
+          <img src="assets/goravel.svg" alt="Goravel" />
           <span class="brand-text">Goravel Supabase</span>
         </a>
         <span class="version-pill">Go SDK</span>
@@ -38,24 +48,17 @@
         <div class="search-wrap">
           <input id="nav-search" type="search" placeholder="Filter pages..." aria-label="Filter documentation pages" />
         </div>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
         <a class="repo-link" href="https://github.com/rusmanplatd/goravel-supabase" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
           <span>GitHub</span>
@@ -102,9 +105,14 @@
     <main class="content">
       <article class="prose">
         <h1 id="goravel-supabase-githubcomrusmanplatdgoravel-supabase">Goravel Supabase (<code>github.com/rusmanplatd/goravel-supabase</code>)</h1>
+<p><a href="https://github.com/rusmanplatd/goravel-supabase/actions/workflows/test.yml"><img alt="Test" src="https://github.com/rusmanplatd/goravel-supabase/actions/workflows/test.yml/badge.svg" /></a>
+<a href="https://go.dev/"><img alt="Go" src="https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go" /></a>
+<a href="https://pkg.go.dev/github.com/rusmanplatd/goravel-supabase"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/rusmanplatd/goravel-supabase.svg" /></a>
+<a href="https://rusmanplatd.github.io/goravel-supabase/"><img alt="Docs" src="https://img.shields.io/badge/docs-GitHub%20Pages-0969da" /></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a></p>
 <p>A full-featured, 1:1 <code>supabase-js</code> compliant Supabase SDK for <strong>Go</strong> and <strong>Goravel</strong>, covering all 257 canonical capabilities across <strong>Auth (GoTrue)</strong>, <strong>PostgREST</strong>, <strong>Storage (Files, Analytics Iceberg REST Catalog, Vectors)</strong>, <strong>Realtime (Phoenix Channels + Binary v2)</strong>, and <strong>Edge Functions</strong>.</p>
 <h2 id="documentation">Documentation</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Package</th>
@@ -144,52 +152,49 @@
 <td>JSON, binary, <code>MultipartBody</code> uploads, <code>text/event-stream</code> SSE streaming, regional routing (<code>FunctionRegion</code>), and typed error handling.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="architecture">Architecture</h2>
 <ul>
 <li><strong>Pure-Go Core SDK</strong> (<code>client</code>, <code>auth</code>, <code>postgrest</code>, <code>storage</code>, <code>realtime</code>, <code>functions</code>, <code>internal/transport</code>): Zero <code>github.com/goravel/framework</code> imports. Can be imported directly in any Go project.</li>
 <li><strong>Thin Goravel Integration Layer</strong> (<code>service_provider.go</code>, <code>supabase.go</code>, <code>db_storage.go</code>, <code>contracts/</code>, <code>facades/</code>, <code>setup/</code>): Provides <code>facades.Supabase()</code>, <code>contracts.Supabase</code>, multi-connection resolution, concurrency-safe per-request derived scoping (<code>WithToken</code>, <code>WithAccessToken</code>, <code>WithContext</code>, <code>WithSchema</code>), and dialect-aware raw-SQL persistent auth session storage via <code>facades.DB()</code>.</li>
 </ul>
 <h2 id="installation-goravel">Installation (Goravel)</h2>
-<div class="codehilite"><pre><span></span><code>go<span class="w"> </span>get<span class="w"> </span>github.com/rusmanplatd/goravel-supabase
-./artisan<span class="w"> </span>package:install<span class="w"> </span>github.com/rusmanplatd/goravel-supabase
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-bash">go get github.com/rusmanplatd/goravel-supabase
+./artisan package:install github.com/rusmanplatd/goravel-supabase
 </code></pre></div>
-
 <p>Set your project credentials in <code>.env</code>:</p>
-<div class="codehilite"><pre><span></span><code>SUPABASE_CONNECTION=default
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-ini">SUPABASE_CONNECTION=default
 SUPABASE_URL=https://xyzcompany.supabase.co
 SUPABASE_KEY=sb_publishable_...
 </code></pre></div>
-
 <h2 id="goravel-facade-usage">Goravel Facade Usage</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">controllers</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package controllers
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;github.com/goravel/framework/contracts/http&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/facades&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/postgrest&quot;</span>
-<span class="p">)</span>
+import (
+    &quot;github.com/goravel/framework/contracts/http&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/facades&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/postgrest&quot;
+)
 
-<span class="kd">type</span><span class="w"> </span><span class="nx">User</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">ID</span><span class="w">   </span><span class="kt">int</span><span class="w">    </span><span class="s">`json:&quot;id&quot;`</span>
-<span class="w">    </span><span class="nx">Name</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="s">`json:&quot;name&quot;`</span>
-<span class="p">}</span>
+type User struct {
+    ID   int    `json:&quot;id&quot;`
+    Name string `json:&quot;name&quot;`
+}
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">ListUsers</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Response</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">// Derive a concurrency-safe per-request client bound to the caller&#39;s JWT and context</span>
-<span class="w">    </span><span class="nx">jwt</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Request</span><span class="p">().</span><span class="nx">Header</span><span class="p">(</span><span class="s">&quot;Authorization&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="nx">sb</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">facades</span><span class="p">.</span><span class="nx">Supabase</span><span class="p">().</span><span class="nx">WithContext</span><span class="p">(</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Context</span><span class="p">()).</span><span class="nx">WithToken</span><span class="p">(</span><span class="nx">jwt</span><span class="p">)</span>
+func ListUsers(ctx http.Context) http.Response {
+    // Derive a concurrency-safe per-request client bound to the caller's JWT and context
+    jwt := ctx.Request().Header(&quot;Authorization&quot;)
+    sb := facades.Supabase().WithContext(ctx.Context()).WithToken(jwt)
 
-<span class="w">    </span><span class="nx">users</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">postgrest</span><span class="p">.</span><span class="nx">Execute</span><span class="p">[[]</span><span class="nx">User</span><span class="p">](</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Context</span><span class="p">(),</span>
-<span class="w">        </span><span class="nx">sb</span><span class="p">.</span><span class="nx">From</span><span class="p">(</span><span class="s">&quot;users&quot;</span><span class="p">).</span><span class="nx">Select</span><span class="p">(</span><span class="s">&quot;id, name&quot;</span><span class="p">).</span><span class="nx">Eq</span><span class="p">(</span><span class="s">&quot;active&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">).</span><span class="nx">Order</span><span class="p">(</span><span class="s">&quot;id&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Json</span><span class="p">{</span><span class="s">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">Error</span><span class="p">()})</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Response</span><span class="p">().</span><span class="nx">Success</span><span class="p">().</span><span class="nx">Json</span><span class="p">(</span><span class="nx">users</span><span class="p">)</span>
-<span class="p">}</span>
+    users, _, err := postgrest.Execute[[]User](ctx.Context(),
+        sb.From(&quot;users&quot;).Select(&quot;id, name&quot;).Eq(&quot;active&quot;, true).Order(&quot;id&quot;),
+    )
+    if err != nil {
+        return ctx.Response().Json(500, http.Json{&quot;error&quot;: err.Error()})
+    }
+    return ctx.Response().Success().Json(users)
+}
 </code></pre></div>
-
 <h3 id="named-connections-persistent-auth-storage">Named Connections &amp; Persistent Auth Storage</h3>
 <ul>
 <li>Call <code>facades.Supabase("analytics")</code> to resolve a named connection from <code>config/supabase.go</code>.</li>
@@ -197,51 +202,49 @@ SUPABASE_KEY=sb_publishable_...
 <li>Set <code>SUPABASE_AUTH_STORAGE_DRIVER=memory</code> to use in-memory session storage without requiring a database connection.</li>
 </ul>
 <h2 id="standalone-pure-go-usage">Standalone Pure-Go Usage</h2>
-<div class="codehilite"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-go">package main
 
-<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;context&quot;</span>
-<span class="w">    </span><span class="s">&quot;fmt&quot;</span>
-<span class="w">    </span><span class="s">&quot;log&quot;</span>
+import (
+    &quot;context&quot;
+    &quot;fmt&quot;
+    &quot;log&quot;
 
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/client&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/functions&quot;</span>
-<span class="w">    </span><span class="s">&quot;github.com/rusmanplatd/goravel-supabase/postgrest&quot;</span>
-<span class="p">)</span>
+    &quot;github.com/rusmanplatd/goravel-supabase/client&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/functions&quot;
+    &quot;github.com/rusmanplatd/goravel-supabase/postgrest&quot;
+)
 
-<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">sb</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span>
-<span class="w">        </span><span class="s">&quot;https://xyzcompany.supabase.co&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;sb_publishable_...&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">client</span><span class="p">.</span><span class="nx">WithSchema</span><span class="p">(</span><span class="s">&quot;public&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">defer</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+func main() {
+    sb, err := client.New(
+        &quot;https://xyzcompany.supabase.co&quot;,
+        &quot;sb_publishable_...&quot;,
+        client.WithSchema(&quot;public&quot;),
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer sb.Close()
 
-<span class="w">    </span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+    ctx := context.Background()
 
-<span class="w">    </span><span class="c1">// PostgREST query</span>
-<span class="w">    </span><span class="nx">rows</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">postgrest</span><span class="p">.</span><span class="nx">Execute</span><span class="p">[[]</span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">](</span><span class="nx">ctx</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">sb</span><span class="p">.</span><span class="nx">From</span><span class="p">(</span><span class="s">&quot;profiles&quot;</span><span class="p">).</span><span class="nx">Select</span><span class="p">(</span><span class="s">&quot;*&quot;</span><span class="p">).</span><span class="nx">Limit</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">rows</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">)</span>
+    // PostgREST query
+    rows, _, err := postgrest.Execute[[]map[string]any](ctx,
+        sb.From(&quot;profiles&quot;).Select(&quot;*&quot;).Limit(10),
+    )
+    fmt.Println(rows, err)
 
-<span class="w">    </span><span class="c1">// Edge Function invocation</span>
-<span class="w">    </span><span class="nx">res</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">sb</span><span class="p">.</span><span class="nx">Functions</span><span class="p">.</span><span class="nx">Invoke</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hello-world&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">functions</span><span class="p">.</span><span class="nx">InvokeOptions</span><span class="p">{</span>
-<span class="w">        </span><span class="nx">Region</span><span class="p">:</span><span class="w"> </span><span class="nx">functions</span><span class="p">.</span><span class="nx">RegionUsEast1</span><span class="p">,</span>
-<span class="w">        </span><span class="nx">Body</span><span class="p">:</span><span class="w">   </span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="s">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Ada&quot;</span><span class="p">},</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">res</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">)</span>
-<span class="p">}</span>
+    // Edge Function invocation
+    res, err := sb.Functions.Invoke(ctx, &quot;hello-world&quot;, functions.InvokeOptions{
+        Region: functions.RegionUsEast1,
+        Body:   map[string]any{&quot;name&quot;: &quot;Ada&quot;},
+    })
+    fmt.Println(res, err)
+}
 </code></pre></div>
-
 <h2 id="testing-sdk-compliance">Testing &amp; SDK Compliance</h2>
 <p>Run the full test suite (including the automated 257-capability compliance check against <a href="https://github.com/rusmanplatd/goravel-supabase/blob/master/sdk-compliance.yaml">sdk-compliance.yaml</a>):</p>
-<div class="codehilite"><pre><span></span><code>go<span class="w"> </span><span class="nb">test</span><span class="w"> </span>./...
+<div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-bash">go test ./...
 </code></pre></div>
-
 <h2 id="author-links">Author &amp; Links</h2>
 <ul>
 <li><strong>Email:</strong> <a href="mailto:rusmanplatd@gmail.com">rusmanplatd@gmail.com</a></li>
@@ -256,13 +259,13 @@ SUPABASE_KEY=sb_publishable_...
 <a class="pager-card pager-next" href="client.html"><span class="pager-label">Next</span><span class="pager-title">Client &amp; Facade &rarr;</span></a>
 </nav>
       <footer class="site-footer">
-        <span>Built by <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
+        <span>MIT License &copy; 2026 <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">rusmanplatd</a></span>
         <span class="footer-links">
           <a href="mailto:rusmanplatd@gmail.com">Email</a>
           <a href="https://rusmanplatd.id" target="_blank" rel="noopener noreferrer">Web</a>
           <a href="https://instagram.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://linkedin.com/in/rusmanplatd" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener noreferrer">X / Twitter</a>
         </span>
       </footer>
     </main>
@@ -290,5 +293,6 @@ SUPABASE_KEY=sb_publishable_...
   </div>
 
   <script src="assets/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer onload="window.hljs && hljs.highlightAll()"></script>
 </body>
 </html>
