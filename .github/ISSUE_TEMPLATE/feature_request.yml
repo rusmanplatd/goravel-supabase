@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new capability, SDK compliance update, or Goravel integration enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What capability or upstream supabase-js change does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed API / Solution
+      description: Describe the Go API signature or behavior you have in mind.
+    validations:
+      required: true

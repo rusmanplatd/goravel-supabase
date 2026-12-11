@@ -1,5 +1,11 @@
 # Goravel Supabase (`github.com/rusmanplatd/goravel-supabase`)
 
+[![Test](https://github.com/rusmanplatd/goravel-supabase/actions/workflows/test.yml/badge.svg)](https://github.com/rusmanplatd/goravel-supabase/actions/workflows/test.yml)
+[![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
+[![Go Reference](https://pkg.go.dev/badge/github.com/rusmanplatd/goravel-supabase.svg)](https://pkg.go.dev/github.com/rusmanplatd/goravel-supabase)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0969da)](https://rusmanplatd.github.io/goravel-supabase/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-featured, 1:1 `supabase-js` compliant Supabase SDK for **Go** and **Goravel**, covering all 257 canonical capabilities across **Auth (GoTrue)**, **PostgREST**, **Storage (Files, Analytics Iceberg REST Catalog, Vectors)**, **Realtime (Phoenix Channels + Binary v2)**, and **Edge Functions**.
 
 ## Documentation

@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a bug in Goravel Supabase or the standalone Go SDK packages
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected Package
+      options:
+        - "goravel facade / db_storage"
+        - "client"
+        - "auth (GoTrue)"
+        - "postgrest"
+        - "storage (Files / Iceberg / Vectors)"
+        - "realtime"
+        - "functions"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal Go snippet or steps to reproduce the issue.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      placeholder: "Go 1.26, Goravel v1.18, Supabase Cloud / CLI version"
+    validations:
+      required: false

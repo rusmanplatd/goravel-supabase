@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://rusmanplatd.github.io/goravel-supabase/
+    about: Read the package guides and API examples.
+  - name: GitHub Discussions
+    url: https://github.com/rusmanplatd/goravel-supabase/discussions
+    about: Ask questions, share ideas, and discuss usage with the community.
+  - name: Security Vulnerability
+    url: https://github.com/rusmanplatd/goravel-supabase/security/advisories/new
+    about: Privately report a security vulnerability.
