@@ -3,7 +3,7 @@ module github.com/rusmanplatd/goravel-supabase
 go 1.26.0
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/goravel/framework v1.18.1-0.20261123083653-6331b24e82fd
 	gopkg.in/yaml.v3 v3.0.1
 )
