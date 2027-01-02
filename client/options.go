@@ -15,6 +15,7 @@ import (
 type Options struct {
 	Schema           string
 	Headers          map[string]string
+	ClientInfo       map[string]string
 	HTTPClient       *http.Client
 	Logger           transport.Logger
 	TracePropagation *transport.TracePropagationOptions
@@ -62,6 +63,20 @@ func WithHeaders(headers map[string]string) Option {
 		}
 		for k, v := range headers {
 			o.Headers[k] = v
+		}
+	}
+}
+
+// WithClientInfo appends `; key=value` metadata parameters to the resolved X-Client-Info header
+// without replacing its existing value. Invalid, reserved, or duplicate keys or blank values
+// cause client.New to return an error.
+func WithClientInfo(info map[string]string) Option {
+	return func(o *Options) {
+		if o.ClientInfo == nil {
+			o.ClientInfo = make(map[string]string)
+		}
+		for k, v := range info {
+			o.ClientInfo[k] = v
 		}
 	}
 }

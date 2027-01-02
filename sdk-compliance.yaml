@@ -2,7 +2,7 @@ sdk:
   name: github.com/rusmanplatd/goravel-supabase
   language: go
   reference: supabase-js
-  total_capabilities: 257
+  total_capabilities: 265
 features:
   client.authentication_integration.cross_client_token_sync:
     status: implemented
@@ -640,10 +640,6 @@ features:
     status: implemented
     symbols:
     - storage.IcebergCatalog.UpdateTable
-  storage.analytics.rename_table:
-    status: implemented
-    symbols:
-    - storage.IcebergCatalog.RenameTable
   storage.analytics.delete_table:
     status: implemented
     symbols:
@@ -660,16 +656,10 @@ features:
     status: implemented
     symbols:
     - storage.IcebergCatalog.NamespaceExists
-  storage.analytics.register_table:
-    status: not_implemented
-    note: Matches upstream supabase-js not_implemented status.
   storage.analytics.table_exists:
     status: implemented
     symbols:
     - storage.IcebergCatalog.TableExists
-  storage.analytics.update_namespace_properties:
-    status: not_implemented
-    note: Matches upstream supabase-js not_implemented status.
   storage.analytics.access_catalog:
     status: implemented
     symbols:
@@ -1074,3 +1064,36 @@ features:
     symbols:
     - functions.InvokeOptions
     - functions.Client.Invoke
+  auth.admin.update_mfa_factor:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  storage.file_buckets.purge_project_cache:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  storage.file_buckets.resumable_upload:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  storage.file_buckets.transfer_progress:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  auth.sso_admin.create_provider:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  auth.sso_admin.delete_provider:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  auth.sso_admin.get_provider:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  auth.sso_admin.list_providers:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  auth.sso_admin.update_provider:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  database.generated_types.typed_queries:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.
+  database.generated_types.typed_rpc:
+    status: not_implemented
+    note: Matches upstream supabase-js not_implemented status.

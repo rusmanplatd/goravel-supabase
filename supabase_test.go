@@ -86,6 +86,7 @@ func TestServiceProviderAndMultiConnectionManager(t *testing.T) {
 		"supabase.connections.default.db.retry":                       true,
 		"supabase.connections.default.db.url_length_limit":            4096,
 		"supabase.connections.default.headers":                        map[string]string{"X-App": "goravel"},
+		"supabase.connections.default.client_info":                    map[string]string{"via": "goravel-app/1.0"},
 		"supabase.connections.default.realtime.heartbeat_interval":    15000,
 		"supabase.connections.default.realtime.vsn":                   "2.0.0",
 		"supabase.connections.default.trace_propagation.enabled":      true,

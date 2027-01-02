@@ -20,6 +20,7 @@ const (
 	RegionApSoutheast2 FunctionRegion = "ap-southeast-2"
 	RegionCaCentral1   FunctionRegion = "ca-central-1"
 	RegionEuCentral1   FunctionRegion = "eu-central-1"
+	RegionEuCentral2   FunctionRegion = "eu-central-2"
 	RegionEuWest1      FunctionRegion = "eu-west-1"
 	RegionEuWest2      FunctionRegion = "eu-west-2"
 	RegionEuWest3      FunctionRegion = "eu-west-3"

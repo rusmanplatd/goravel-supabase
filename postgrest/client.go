@@ -273,9 +273,7 @@ func (c *Client) RPC(fn string, args map[string]any, opts ...RPCOptions) *Filter
 		}
 	}
 
-	if len(prefers) > 0 {
-		headers.Add("Prefer", strings.Join(prefers, ","))
-	}
+	applyPreferences(headers, prefers...)
 
 	return &FilterBuilder{
 		method:         method,

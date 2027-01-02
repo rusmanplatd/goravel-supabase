@@ -13,8 +13,9 @@ func init() {
 		// Named Supabase connections.
 		"connections": map[string]any{
 			"default": map[string]any{
-				"url": config.Env("SUPABASE_URL", ""),
-				"key": config.Env("SUPABASE_KEY", ""),
+				"url":         config.Env("SUPABASE_URL", ""),
+				"key":         config.Env("SUPABASE_KEY", ""),
+				"client_info": map[string]string{},
 				"db": map[string]any{
 					"schema": config.Env("SUPABASE_DB_SCHEMA", "public"),
 				},

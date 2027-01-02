@@ -98,8 +98,8 @@ func TestSDKComplianceMatrixAndExportedSymbols(t *testing.T) {
 	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		t.Fatalf("parse sdk-compliance.yaml: %v", err)
 	}
-	if len(doc.Features) != 257 {
-		t.Fatalf("expected 257 canonical capabilities, got %d", len(doc.Features))
+	if len(doc.Features) != 265 {
+		t.Fatalf("expected 265 canonical capabilities, got %d", len(doc.Features))
 	}
 
 	// If upstream supabase-js/sdk-compliance.yaml is present next to this repo, verify exact key parity.
@@ -146,8 +146,8 @@ func TestSDKComplianceMatrixAndExportedSymbols(t *testing.T) {
 			}
 		}
 	}
-	if notImplCount != 4 {
-		t.Fatalf("expected 4 upstream not_implemented capabilities, got %d", notImplCount)
+	if notImplCount != 13 {
+		t.Fatalf("expected 13 upstream not_implemented capabilities, got %d", notImplCount)
 	}
 }
 

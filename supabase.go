@@ -132,6 +132,18 @@ func (m *Manager) Connection(name string) (contracts.Supabase, error) {
 			opts = append(opts, client.WithHeaders(strHeaders))
 		}
 	}
+	if rawClientInfo := m.cfg.Get(prefix + ".client_info"); rawClientInfo != nil {
+		switch ci := rawClientInfo.(type) {
+		case map[string]string:
+			opts = append(opts, client.WithClientInfo(ci))
+		case map[string]any:
+			strInfo := make(map[string]string, len(ci))
+			for k, v := range ci {
+				strInfo[k] = fmt.Sprint(v)
+			}
+			opts = append(opts, client.WithClientInfo(strInfo))
+		}
+	}
 	if m.logger != nil {
 		opts = append(opts, client.WithLogger(goravelLoggerAdapter{log: m.logger}))
 	}

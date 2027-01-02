@@ -66,7 +66,7 @@ func (qb *QueryBuilder) Select(columns string, opts ...SelectOptions) *FilterBui
 		method = http.MethodHead
 	}
 	if opt.Count != CountNone {
-		headers.Add("Prefer", "count="+string(opt.Count))
+		applyPreferences(headers, "count="+string(opt.Count))
 	}
 
 	return &FilterBuilder{
@@ -93,12 +93,14 @@ func (qb *QueryBuilder) Insert(values any, opts ...InsertOptions) *FilterBuilder
 	u := qb.cloneURL()
 	headers := qb.headers.Clone()
 
+	var prefers []string
 	if opt.Count != CountNone {
-		headers.Add("Prefer", "count="+string(opt.Count))
+		prefers = append(prefers, "count="+string(opt.Count))
 	}
 	if opt.DefaultToNull != nil && !*opt.DefaultToNull {
-		headers.Add("Prefer", "missing=default")
+		prefers = append(prefers, "missing=default")
 	}
+	applyPreferences(headers, prefers...)
 
 	if cols := computeBulkColumns(values); cols != "" {
 		q := u.Query()
@@ -132,20 +134,22 @@ func (qb *QueryBuilder) Upsert(values any, opts ...UpsertOptions) *FilterBuilder
 	q := u.Query()
 	headers := qb.headers.Clone()
 
+	var prefers []string
 	if opt.IgnoreDuplicates {
-		headers.Add("Prefer", "resolution=ignore-duplicates")
+		prefers = append(prefers, "resolution=ignore-duplicates")
 	} else {
-		headers.Add("Prefer", "resolution=merge-duplicates")
+		prefers = append(prefers, "resolution=merge-duplicates")
 	}
 	if opt.OnConflict != "" {
 		q.Set("on_conflict", opt.OnConflict)
 	}
 	if opt.Count != CountNone {
-		headers.Add("Prefer", "count="+string(opt.Count))
+		prefers = append(prefers, "count="+string(opt.Count))
 	}
 	if opt.DefaultToNull != nil && !*opt.DefaultToNull {
-		headers.Add("Prefer", "missing=default")
+		prefers = append(prefers, "missing=default")
 	}
+	applyPreferences(headers, prefers...)
 	if cols := computeBulkColumns(values); cols != "" {
 		q.Set("columns", cols)
 	}
@@ -176,7 +180,7 @@ func (qb *QueryBuilder) Update(values any, opts ...UpdateOptions) *FilterBuilder
 	u := qb.cloneURL()
 	headers := qb.headers.Clone()
 	if opt.Count != CountNone {
-		headers.Add("Prefer", "count="+string(opt.Count))
+		applyPreferences(headers, "count="+string(opt.Count))
 	}
 
 	return &FilterBuilder{
@@ -204,7 +208,7 @@ func (qb *QueryBuilder) Delete(opts ...DeleteOptions) *FilterBuilder {
 	u := qb.cloneURL()
 	headers := qb.headers.Clone()
 	if opt.Count != CountNone {
-		headers.Add("Prefer", "count="+string(opt.Count))
+		applyPreferences(headers, "count="+string(opt.Count))
 	}
 
 	return &FilterBuilder{

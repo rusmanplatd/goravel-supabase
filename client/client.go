@@ -52,13 +52,19 @@ func New(supabaseURL, supabaseKey string, optionFns ...Option) (*Client, error) 
 
 	opts := Options{
 		Schema:  "public",
-		Headers: map[string]string{"X-Client-Info": "goravel-supabase-go/1.0.0"},
+		Headers: make(map[string]string),
 	}
 	for _, fn := range optionFns {
 		if fn != nil {
 			fn(&opts)
 		}
 	}
+
+	resolvedHeaders, err := resolveClientInfoHeaders(opts.Headers, defaultClientInfo, opts.ClientInfo)
+	if err != nil {
+		return nil, err
+	}
+	opts.Headers = resolvedHeaders
 
 	baseURL := strings.TrimRight(parsed.String(), "/")
 	baseHTTP := opts.HTTPClient
@@ -138,16 +144,15 @@ func New(supabaseURL, supabaseKey string, optionFns ...Option) (*Client, error) 
 		var lastToken string
 		c.authSub = c.Auth.OnAuthStateChange(func(event auth.AuthChangeEvent, session *auth.Session) {
 			var next string
-			switch event {
-			case auth.EventInitialSession, auth.EventSignedIn, auth.EventTokenRefreshed:
+			if event == auth.EventSignedOut {
+				next = ""
+			} else {
+				// Every event except SIGNED_OUT carries the current session
+				// (including MFA_CHALLENGE_VERIFIED, PASSWORD_RECOVERY, USER_UPDATED).
 				if session == nil || session.AccessToken == "" {
 					return
 				}
 				next = session.AccessToken
-			case auth.EventSignedOut:
-				next = ""
-			default:
-				return
 			}
 			lastMu.Lock()
 			if next == lastToken && event != auth.EventSignedOut {

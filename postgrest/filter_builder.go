@@ -16,6 +16,38 @@ import (
 
 var postgrestReservedCharsRe = regexp.MustCompile(`[,()]`)
 
+// PostgREST reads these query keys as request options, not filters: reservedKeys
+// as a whole key, reservedEmbeddableKeys also as the last segment after an embed path.
+var reservedEmbeddableKeys = map[string]bool{
+	"order":  true,
+	"limit":  true,
+	"offset": true,
+	"and":    true,
+	"or":     true,
+}
+
+var reservedKeys = map[string]bool{
+	"select":      true,
+	"columns":     true,
+	"on_conflict": true,
+	"order":       true,
+	"limit":       true,
+	"offset":      true,
+	"and":         true,
+	"or":          true,
+}
+
+// filterKey double-quotes the column name when PostgREST would otherwise interpret
+// the query key as a request option: `limit` -> `"limit"`, `plans.order` -> `plans."order"`.
+func filterKey(column string) string {
+	nameStart := strings.LastIndexByte(column, '.') + 1
+	name := column[nameStart:]
+	if reservedKeys[column] || reservedEmbeddableKeys[name] {
+		return column[:nameStart] + `"` + name + `"`
+	}
+	return column
+}
+
 // FilterBuilder chains PostgREST filters, modifiers, and terminal execution.
 type FilterBuilder struct {
 	method           string
@@ -40,6 +72,10 @@ func (fb *FilterBuilder) appendParam(key, val string) {
 	fb.url.RawQuery = q.Encode()
 }
 
+func (fb *FilterBuilder) appendFilter(column, val string) {
+	fb.appendParam(filterKey(column), val)
+}
+
 func (fb *FilterBuilder) setParam(key, val string) {
 	q := fb.url.Query()
 	q.Set(key, val)
@@ -49,79 +85,79 @@ func (fb *FilterBuilder) setParam(key, val string) {
 // --- All 31 Filter Operators ---
 
 func (fb *FilterBuilder) Eq(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("eq.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("eq.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Neq(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("neq.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("neq.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Gt(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("gt.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("gt.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Gte(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("gte.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("gte.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Lt(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("lt.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("lt.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Lte(column string, value any) *FilterBuilder {
-	fb.appendParam(column, fmt.Sprintf("lte.%v", value))
+	fb.appendFilter(column, fmt.Sprintf("lte.%v", value))
 	return fb
 }
 
 func (fb *FilterBuilder) Like(column, pattern string) *FilterBuilder {
-	fb.appendParam(column, "like."+pattern)
+	fb.appendFilter(column, "like."+pattern)
 	return fb
 }
 
 func (fb *FilterBuilder) ILike(column, pattern string) *FilterBuilder {
-	fb.appendParam(column, "ilike."+pattern)
+	fb.appendFilter(column, "ilike."+pattern)
 	return fb
 }
 
 func (fb *FilterBuilder) LikeAllOf(column string, patterns []string) *FilterBuilder {
-	fb.appendParam(column, "like(all).{"+strings.Join(patterns, ",")+"}")
+	fb.appendFilter(column, "like(all).{"+strings.Join(patterns, ",")+"}")
 	return fb
 }
 
 func (fb *FilterBuilder) LikeAnyOf(column string, patterns []string) *FilterBuilder {
-	fb.appendParam(column, "like(any).{"+strings.Join(patterns, ",")+"}")
+	fb.appendFilter(column, "like(any).{"+strings.Join(patterns, ",")+"}")
 	return fb
 }
 
 func (fb *FilterBuilder) ILikeAllOf(column string, patterns []string) *FilterBuilder {
-	fb.appendParam(column, "ilike(all).{"+strings.Join(patterns, ",")+"}")
+	fb.appendFilter(column, "ilike(all).{"+strings.Join(patterns, ",")+"}")
 	return fb
 }
 
 func (fb *FilterBuilder) ILikeAnyOf(column string, patterns []string) *FilterBuilder {
-	fb.appendParam(column, "ilike(any).{"+strings.Join(patterns, ",")+"}")
+	fb.appendFilter(column, "ilike(any).{"+strings.Join(patterns, ",")+"}")
 	return fb
 }
 
 func (fb *FilterBuilder) Is(column string, value any) *FilterBuilder {
 	if value == nil {
-		fb.appendParam(column, "is.null")
+		fb.appendFilter(column, "is.null")
 	} else {
-		fb.appendParam(column, fmt.Sprintf("is.%v", value))
+		fb.appendFilter(column, fmt.Sprintf("is.%v", value))
 	}
 	return fb
 }
 
 func (fb *FilterBuilder) IsDistinct(column string, value any) *FilterBuilder {
 	if value == nil {
-		fb.appendParam(column, "isdistinct.null")
+		fb.appendFilter(column, "isdistinct.null")
 	} else {
-		fb.appendParam(column, fmt.Sprintf("isdistinct.%v", value))
+		fb.appendFilter(column, fmt.Sprintf("isdistinct.%v", value))
 	}
 	return fb
 }
@@ -144,12 +180,12 @@ func formatInValues(values []any) string {
 }
 
 func (fb *FilterBuilder) In(column string, values []any) *FilterBuilder {
-	fb.appendParam(column, "in."+formatInValues(values))
+	fb.appendFilter(column, "in."+formatInValues(values))
 	return fb
 }
 
 func (fb *FilterBuilder) NotIn(column string, values []any) *FilterBuilder {
-	fb.appendParam(column, "not.in."+formatInValues(values))
+	fb.appendFilter(column, "not.in."+formatInValues(values))
 	return fb
 }
 
@@ -185,42 +221,42 @@ func formatContainsValue(value any) string {
 }
 
 func (fb *FilterBuilder) Contains(column string, value any) *FilterBuilder {
-	fb.appendParam(column, "cs."+formatContainsValue(value))
+	fb.appendFilter(column, "cs."+formatContainsValue(value))
 	return fb
 }
 
 func (fb *FilterBuilder) ContainedBy(column string, value any) *FilterBuilder {
-	fb.appendParam(column, "cd."+formatContainsValue(value))
+	fb.appendFilter(column, "cd."+formatContainsValue(value))
 	return fb
 }
 
 func (fb *FilterBuilder) RangeGt(column, r string) *FilterBuilder {
-	fb.appendParam(column, "sr."+r)
+	fb.appendFilter(column, "sr."+r)
 	return fb
 }
 
 func (fb *FilterBuilder) RangeGte(column, r string) *FilterBuilder {
-	fb.appendParam(column, "nxl."+r)
+	fb.appendFilter(column, "nxl."+r)
 	return fb
 }
 
 func (fb *FilterBuilder) RangeLt(column, r string) *FilterBuilder {
-	fb.appendParam(column, "sl."+r)
+	fb.appendFilter(column, "sl."+r)
 	return fb
 }
 
 func (fb *FilterBuilder) RangeLte(column, r string) *FilterBuilder {
-	fb.appendParam(column, "nxr."+r)
+	fb.appendFilter(column, "nxr."+r)
 	return fb
 }
 
 func (fb *FilterBuilder) RangeAdjacent(column, r string) *FilterBuilder {
-	fb.appendParam(column, "adj."+r)
+	fb.appendFilter(column, "adj."+r)
 	return fb
 }
 
 func (fb *FilterBuilder) Overlaps(column string, value any) *FilterBuilder {
-	fb.appendParam(column, "ov."+formatContainsValue(value))
+	fb.appendFilter(column, "ov."+formatContainsValue(value))
 	return fb
 }
 
@@ -242,7 +278,7 @@ func (fb *FilterBuilder) TextSearch(column, query string, opts ...TextSearchOpti
 	if opt.Config != "" {
 		configPart = "(" + opt.Config + ")"
 	}
-	fb.appendParam(column, fmt.Sprintf("%sfts%s.%s", typePart, configPart, query))
+	fb.appendFilter(column, fmt.Sprintf("%sfts%s.%s", typePart, configPart, query))
 	return fb
 }
 
@@ -251,17 +287,17 @@ func (fb *FilterBuilder) Match(query map[string]any) *FilterBuilder {
 		if v == nil {
 			continue
 		}
-		fb.appendParam(k, fmt.Sprintf("eq.%v", v))
+		fb.appendFilter(k, fmt.Sprintf("eq.%v", v))
 	}
 	return fb
 }
 
 func (fb *FilterBuilder) Not(column, operator string, value any) *FilterBuilder {
 	if value == nil {
-		fb.appendParam(column, fmt.Sprintf("not.%s.null", operator))
+		fb.appendFilter(column, fmt.Sprintf("not.%s.null", operator))
 		return fb
 	}
-	fb.appendParam(column, fmt.Sprintf("not.%s.%v", operator, value))
+	fb.appendFilter(column, fmt.Sprintf("not.%s.%v", operator, value))
 	return fb
 }
 
@@ -282,20 +318,20 @@ func (fb *FilterBuilder) Or(filters string, opts ...OrOptions) *FilterBuilder {
 
 func (fb *FilterBuilder) Filter(column, operator string, value any) *FilterBuilder {
 	if value == nil {
-		fb.appendParam(column, fmt.Sprintf("%s.null", operator))
+		fb.appendFilter(column, fmt.Sprintf("%s.null", operator))
 		return fb
 	}
-	fb.appendParam(column, fmt.Sprintf("%s.%v", operator, value))
+	fb.appendFilter(column, fmt.Sprintf("%s.%v", operator, value))
 	return fb
 }
 
 func (fb *FilterBuilder) RegexMatch(column, pattern string) *FilterBuilder {
-	fb.appendParam(column, "match."+pattern)
+	fb.appendFilter(column, "match."+pattern)
 	return fb
 }
 
 func (fb *FilterBuilder) RegexIMatch(column, pattern string) *FilterBuilder {
-	fb.appendParam(column, "imatch."+pattern)
+	fb.appendFilter(column, "imatch."+pattern)
 	return fb
 }
 
@@ -308,7 +344,7 @@ func (fb *FilterBuilder) Select(columns ...string) *FilterBuilder {
 		cols = columns[0]
 	}
 	fb.setParam("select", cleanColumns(cols))
-	fb.headers.Add("Prefer", "return=representation")
+	applyPreferences(fb.headers, "return=representation")
 	return fb
 }
 
@@ -445,13 +481,12 @@ func (fb *FilterBuilder) Explain(opts ...ExplainOptions) *FilterBuilder {
 }
 
 func (fb *FilterBuilder) Rollback() *FilterBuilder {
-	fb.headers.Add("Prefer", "tx=rollback")
+	applyPreferences(fb.headers, "tx=rollback")
 	return fb
 }
 
 func (fb *FilterBuilder) MaxAffected(rows int) *FilterBuilder {
-	fb.headers.Add("Prefer", "handling=strict")
-	fb.headers.Add("Prefer", fmt.Sprintf("max-affected=%d", rows))
+	applyPreferences(fb.headers, "handling=strict", fmt.Sprintf("max-affected=%d", rows))
 	return fb
 }
 

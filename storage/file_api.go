@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/url"
@@ -398,29 +399,81 @@ func (f *FileApi) Download(ctx context.Context, path string, opts ...DownloadOpt
 	return io.ReadAll(rc)
 }
 
-func appendSignedUrlQuery(full string, opt SignedUrlOptions) string {
-	appendParam := func(k, v string) {
-		sep := "?"
-		if strings.Contains(full, "?") {
-			sep = "&"
+func isHexDigit(c byte) bool {
+	return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f')
+}
+
+func isEncodeURISafe(c byte) bool {
+	if (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {
+		return true
+	}
+	switch c {
+	case ';', ',', '/', '?', ':', '@', '&', '=', '+', '$', '-', '_', '.', '!', '~', '*', '\'', '(', ')', '#':
+		return true
+	}
+	return false
+}
+
+// encodeURIPreservingEscapes encodes s like JS encodeURI while keeping existing %XX escapes intact.
+func encodeURIPreservingEscapes(s string) string {
+	var b strings.Builder
+	b.Grow(len(s))
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c == '%' && i+2 < len(s) && isHexDigit(s[i+1]) && isHexDigit(s[i+2]) {
+			b.WriteString(s[i : i+3])
+			i += 2
+			continue
 		}
-		if v == "" {
-			full += sep + k + "="
+		if isEncodeURISafe(c) {
+			b.WriteByte(c)
 		} else {
-			full += sep + k + "=" + url.QueryEscape(v)
+			fmt.Fprintf(&b, "%%%02X", c)
 		}
 	}
+	return b.String()
+}
+
+// buildSignedURL splits the server-returned signedPath into path and query, URI-encodes the path
+// while preserving existing %XX escapes (such as %3F for `?` in keys), keeps the server query
+// verbatim, and appends optional download and cacheNonce parameters.
+func buildSignedURL(baseURL, signedPath string, opt SignedUrlOptions) string {
+	pathPart := signedPath
+	serverQuery := ""
+	if idx := strings.IndexByte(signedPath, '?'); idx != -1 {
+		pathPart = signedPath[:idx]
+		serverQuery = signedPath[idx+1:]
+	}
+
+	fullPath := pathPart
+	if !strings.HasPrefix(pathPart, "http://") && !strings.HasPrefix(pathPart, "https://") {
+		fullPath = baseURL + pathPart
+	}
+	encoded := encodeURIPreservingEscapes(fullPath)
+
+	var extraParts []string
 	if opt.Download != "" {
 		if opt.Download == "true" {
-			appendParam("download", "")
+			extraParts = append(extraParts, "download=")
 		} else {
-			appendParam("download", opt.Download)
+			extraParts = append(extraParts, "download="+url.QueryEscape(opt.Download))
 		}
 	}
 	if opt.CacheNonce != "" {
-		appendParam("cacheNonce", opt.CacheNonce)
+		extraParts = append(extraParts, "cacheNonce="+url.QueryEscape(opt.CacheNonce))
 	}
-	return full
+
+	var queryParts []string
+	if serverQuery != "" {
+		queryParts = append(queryParts, serverQuery)
+	}
+	if len(extraParts) > 0 {
+		queryParts = append(queryParts, strings.Join(extraParts, "&"))
+	}
+	if len(queryParts) == 0 {
+		return encoded
+	}
+	return encoded + "?" + strings.Join(queryParts, "&")
 }
 
 func (f *FileApi) CreateSignedUrl(ctx context.Context, path string, expiresIn int, opts ...SignedUrlOptions) (string, error) {
@@ -457,8 +510,7 @@ func (f *FileApi) CreateSignedUrl(ctx context.Context, path string, expiresIn in
 	if err := f.client.doJSON(ctx, http.MethodPost, "/object/sign/"+url.PathEscape(f.bucketID)+"/"+cleanPath(path), body, &resp); err != nil {
 		return "", err
 	}
-	full := f.client.url + resp.SignedURL
-	return appendSignedUrlQuery(full, opt), nil
+	return buildSignedURL(f.client.url, resp.SignedURL, opt), nil
 }
 
 func (f *FileApi) CreateSignedUrls(ctx context.Context, paths []string, expiresIn int, opts ...SignedUrlOptions) ([]SignedUrlResponse, error) {
@@ -476,10 +528,7 @@ func (f *FileApi) CreateSignedUrls(ctx context.Context, paths []string, expiresI
 	}
 	for i := range resp {
 		if resp[i].SignedURL != "" {
-			if !strings.HasPrefix(resp[i].SignedURL, "http") {
-				resp[i].SignedURL = f.client.url + resp[i].SignedURL
-			}
-			resp[i].SignedURL = appendSignedUrlQuery(resp[i].SignedURL, opt)
+			resp[i].SignedURL = buildSignedURL(f.client.url, resp[i].SignedURL, opt)
 		}
 	}
 	return resp, nil
